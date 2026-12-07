@@ -1,0 +1,380 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HANDCRIC PRO</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--bg:#09070f;
+--card:#151020;
+--purple:#a855f7;
+--light:#c084fc;
+--muted:#a99bb9;
+--border:rgba(192,132,252,.16);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+background:var(--bg);color:white;
+font-family:Inter,sans-serif;
+overflow-x:hidden;
+}
+.container{width:min(1100px,92%);margin:auto}
+header{
+position:sticky;top:0;z-index:10;
+background:#0c0913ed;
+backdrop-filter:blur(15px);
+border-bottom:1px solid var(--border);
+}
+nav{
+height:72px;display:flex;
+align-items:center;justify-content:space-between;
+}
+.logo{font-size:21px;font-weight:900}
+.logo span{color:var(--light)}
+.links{display:flex;gap:22px}
+.links a{font-size:12px;color:#c7bad5;text-decoration:none}
+.links a:hover{color:var(--light)}
+.menu{display:none;background:none;color:white;border:0;font-size:25px}
+
+button{
+cursor:pointer;border:0;
+border-radius:9px;padding:12px 17px;
+background:linear-gradient(120deg,#9333ea,#6d28d9);
+color:white;font-weight:700;
+transition:.3s;
+}
+button:hover{transform:translateY(-3px);box-shadow:0 0 20px #a855f755}
+
+.hero{
+padding:75px 0 55px;
+display:grid;grid-template-columns:1.3fr .7fr;
+gap:30px;align-items:center;
+}
+.tag{
+display:inline-block;padding:9px 14px;
+border:1px solid var(--border);
+border-radius:30px;color:#d8b4fe;font-size:11px;
+}
+.hero h1{
+font-size:clamp(40px,7vw,68px);
+line-height:1.08;margin:22px 0;
+letter-spacing:-2px;
+}
+.gradient{
+background:linear-gradient(90deg,#d8b4fe,#9333ea);
+-webkit-background-clip:text;color:transparent;
+}
+.hero p{color:var(--muted);font-size:14px;line-height:1.9}
+.actions{display:flex;gap:12px;margin-top:25px;flex-wrap:wrap}
+.secondary{background:#1b1428;border:1px solid var(--border)}
+.visual{
+background:linear-gradient(145deg,#28153d,#120d1c);
+border:1px solid var(--border);
+border-radius:22px;min-height:260px;
+display:flex;align-items:center;justify-content:center;
+flex-direction:column;gap:15px;
+}
+.ball{font-size:75px;animation:float 3s infinite ease-in-out}
+.visual h3{font-size:19px}
+.visual p{font-size:11px;color:var(--muted)}
+
+.stats{
+display:grid;grid-template-columns:repeat(4,1fr);
+gap:14px;margin-bottom:55px;
+}
+.stat,.card{
+background:var(--card);
+border:1px solid var(--border);
+border-radius:15px;padding:20px;
+transition:.3s;
+}
+.stat:hover,.card:hover{
+transform:translateY(-5px);
+border-color:#a855f799;
+}
+.stat small{color:var(--muted);font-size:10px}
+.stat h2{font-size:30px;margin:12px 0 5px}
+.stat span{color:var(--light);font-size:10px}
+
+section{padding:20px 0 45px}
+.heading{
+display:flex;justify-content:space-between;
+align-items:center;margin-bottom:22px;gap:15px;
+}
+.heading h2{font-size:21px}
+.heading p{color:var(--muted);font-size:11px;margin-top:6px}
+
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.tournament{
+background:linear-gradient(145deg,#1e152c,#110d19);
+border:1px solid var(--border);
+border-radius:15px;padding:21px;
+transition:.3s;
+}
+.tournament:hover{transform:translateY(-5px);border-color:var(--purple)}
+.tournament h3{font-size:16px;margin:17px 0 8px}
+.tournament p{font-size:11px;color:var(--muted);line-height:1.8}
+.status{
+display:inline-block;padding:7px 10px;
+border-radius:30px;background:#2c1a40;
+color:#d8b4fe;font-size:10px;
+}
+.live{background:#143d2a;color:#86efac}
+.code{
+display:inline-block;margin-top:15px;
+padding:8px 11px;background:#291b3a;
+color:#d8b4fe;border-radius:7px;font-size:11px;
+}
+.t-bottom{
+border-top:1px solid var(--border);
+margin-top:17px;padding-top:15px;
+display:flex;justify-content:space-between;align-items:center;
+gap:10px;
+}
+.t-bottom small{color:var(--muted)}
+
+.search{
+display:flex;gap:10px;
+padding:10px;background:var(--card);
+border:1px solid var(--border);
+border-radius:12px;
+}
+input{
+width:100%;min-width:0;
+background:transparent;border:0;outline:0;
+color:white;padding:8px;font-size:13px;
+}
+input::placeholder{color:#84758f}
+
+.result{
+display:none;background:#1d152b;
+border:1px solid var(--border);
+border-radius:12px;padding:18px;margin-top:12px;
+}
+.result.show{display:block;animation:fade .4s}
+.result p{font-size:12px;color:var(--muted);margin-top:9px;line-height:1.7}
+
+.leaders{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.leader{border-bottom:1px solid var(--border);padding:13px 0;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.leader:last-child{border:0}
+.leader b{font-size:12px}
+.leader small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.score{color:var(--light);font-weight:800;font-size:12px}
+
+.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px;background:var(--card)}
+table{width:100%;border-collapse:collapse;min-width:500px}
+th,td{padding:16px;text-align:left;font-size:12px}
+th{background:#241832;color:#cbb6df;font-size:10px}
+td{border-top:1px solid var(--border)}
+.empty{text-align:center;color:var(--muted)}
+
+.performance{
+padding:25px;background:linear-gradient(130deg,#251532,#110d1a);
+border:1px solid var(--border);border-radius:16px;
+}
+.performance p{font-size:12px;color:var(--muted);line-height:1.8}
+.performance .search{margin-top:18px}
+.note{font-size:11px!important;margin-top:15px;color:#c5a6e5!important}
+
+footer{border-top:1px solid var(--border);padding:30px 0;margin-top:40px}
+.footer{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+footer p{font-size:11px;color:var(--muted)}
+
+.reveal{opacity:0;transform:translateY(18px);transition:.7s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@keyframes float{50%{transform:translateY(-12px)}}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+@media(max-width:750px){
+.menu{display:block}
+.links{
+display:none;position:absolute;top:72px;left:0;
+width:100%;background:#100c18;
+padding:22px;flex-direction:column;
+}
+.links.open{display:flex}
+.hero{grid-template-columns:1fr;padding-top:45px}
+.stats{grid-template-columns:repeat(2,1fr)}
+.grid,.leaders{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+*,*:before,*:after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+
+<body>
+<header>
+<div class="container">
+<nav>
+<div class="logo">HANDCRIC <span>PRO.</span></div>
+<div class="links" id="links">
+<a href="#home">Home</a>
+<a href="#tournaments">Tournaments</a>
+<a href="#leaderboards">Leaderboards</a>
+<a href="#points">Points Table</a>
+<a href="#performance">Performance</a>
+</div>
+<button class="menu" onclick="document.getElementById('links').classList.toggle('open')">☰</button>
+</nav>
+</div>
+</header>
+
+<main class="container">
+
+<div class="hero" id="home">
+<div class="reveal">
+<div class="tag">● THE HAND CRICKET UNIVERSE</div>
+<h1>EVERY RUN.<br>EVERY WICKET.<br><span class="gradient">EVERY LEGEND.</span></h1>
+<p>Your ultimate destination for Telegram Hand Cricket tournaments. Track scores, follow rankings and discover champions.</p>
+<div class="actions">
+<a href="#tournaments"><button>Explore Tournaments →</button></a>
+<a href="#performance"><button class="secondary">My Performance</button></a>
+</div>
+</div>
+<div class="visual reveal">
+<div class="ball">🏏</div>
+<h3>PLAY LIKE A CHAMPION</h3>
+<p>YOUR GAME. YOUR RECORD. YOUR LEGACY.</p>
+</div>
+</div>
+
+<div class="stats reveal">
+<div class="stat"><small>CURRENT TOURNAMENTS</small><h2>0</h2><span>Currently active</span></div>
+<div class="stat"><small>REGISTERED PLAYERS</small><h2>0</h2><span>Player database</span></div>
+<div class="stat"><small>COMPLETED TOURNAMENTS</small><h2>0</h2><span>Past competitions</span></div>
+<div class="stat"><small>TOTAL MATCHES</small><h2>0</h2><span>Match records</span></div>
+</div>
+
+<section id="tournaments" class="reveal">
+<div class="heading">
+<div><h2>Current Tournaments</h2><p>Explore ongoing and upcoming competitions.</p></div>
+</div>
+<div class="grid">
+<div class="tournament">
+<span class="status live">● LIVE</span>
+<h3>Cric Arena Championship</h3>
+<p>10 Teams · Hand Cricket · Telegram</p>
+<div class="code">CODE: HC-7X92</div>
+<div class="t-bottom"><small>Ongoing</small><button onclick="searchTournament('HC-7X92')">View →</button></div>
+</div>
+<div class="tournament">
+<span class="status">UPCOMING</span>
+<h3>HandCric Premier League</h3>
+<p>8 Teams · Hand Cricket · Telegram</p>
+<div class="code">CODE: HC-4P81</div>
+<div class="t-bottom"><small>Upcoming</small><button onclick="searchTournament('HC-4P81')">View →</button></div>
+</div>
+</div>
+</section>
+
+<section class="reveal">
+<div class="heading"><div><h2>Search Tournament</h2><p>Enter a unique tournament code.</p></div></div>
+<div class="search">
+<input id="tcode" placeholder="Enter tournament code">
+<button onclick="searchTournament()">Search</button>
+</div>
+<div class="result" id="tresult"></div>
+</section>
+
+<section id="leaderboards" class="reveal">
+<div class="heading"><div><h2>Player Leaderboards</h2><p>Recognising the best performers.</p></div></div>
+<div class="leaders">
+<div class="card">
+<h3>🟠 ORANGE CAP · MOST RUNS</h3>
+<div class="leader"><div><b>No records yet</b><small>Awaiting scorecards</small></div><span class="score">—</span></div>
+</div>
+<div class="card">
+<h3>🟣 PURPLE CAP · MOST WICKETS</h3>
+<div class="leader"><div><b>No records yet</b><small>Awaiting scorecards</small></div><span class="score">—</span></div>
+</div>
+<div class="card">
+<h3>💥 MOST SIXES</h3>
+<div class="leader"><div><b>No records yet</b><small>Awaiting scorecards</small></div><span class="score">—</span></div>
+</div>
+<div class="card">
+<h3>⚡ MOST FOURS</h3>
+<div class="leader"><div><b>No records yet</b><small>Awaiting scorecards</small></div><span class="score">—</span></div>
+</div>
+</div>
+</section>
+
+<section id="points" class="reveal">
+<div class="heading"><div><h2>Points Table</h2><p>Official team standings.</p></div></div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>POS</th><th>TEAM</th><th>PLAYED</th><th>WON</th><th>LOST</th><th>POINTS</th></tr></thead>
+<tbody><tr><td colspan="6" class="empty">Official standings will appear after scorecard submission.</td></tr></tbody>
+</table>
+</div>
+</section>
+
+<section id="performance" class="reveal">
+<div class="performance">
+<div class="heading"><div><h2>Check Your Performance</h2><p>Find your tournament records.</p></div></div>
+<p>Enter your Telegram ID to find your player profile, runs, wickets, sixes, fours and tournament history.</p>
+<div class="search">
+<input id="telegram" placeholder="Enter your Telegram ID">
+<button onclick="searchPlayer()">Check →</button>
+</div>
+<div class="result" id="presult"></div>
+<p class="note">Player statistics will be available after official scorecards are submitted and verified.</p>
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="container footer">
+<div class="logo">HANDCRIC <span>PRO.</span></div>
+<p>© 2026 HANDCRIC PRO. All rights reserved.</p>
+<p>PLAY. PERFORM. DOMINATE.</p>
+</div>
+</footer>
+
+<script>
+const tournaments={
+"HC-7X92":{name:"Cric Arena Championship",status:"LIVE",teams:10},
+"HC-4P81":{name:"HandCric Premier League",status:"UPCOMING",teams:8}
+};
+
+function searchTournament(code){
+const value=(code||document.getElementById('tcode').value).trim().toUpperCase();
+const box=document.getElementById('tresult');
+box.classList.add('show');
+const t=tournaments[value];
+if(!value){box.innerHTML="<h3>Enter a tournament code</h3>";return}
+if(!t){box.innerHTML="<h3>Tournament not found</h3><p>Please check your code.</p>";return}
+box.innerHTML=`<h3>${t.name}</h3><p>Status: ${t.status}</p><p>Teams: ${t.teams}</p><p>Code: ${value}</p><p>Demo preview. Official results will appear after scorecard submission.</p>`;
+}
+
+function searchPlayer(){
+const id=document.getElementById('telegram').value.trim();
+const box=document.getElementById('presult');
+box.classList.add('show');
+if(!id){box.innerHTML="<h3>Telegram ID required</h3>";return}
+box.innerHTML=`<h3>Player Lookup</h3><p>Telegram ID: ${escapeHTML(id)}</p><p>Database connection is not active yet. Connect Supabase to view verified statistics.</p>`;
+}
+
+function escapeHTML(s){
+return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add('visible');
+observer.unobserve(entry.target);
+}
+});
+},{threshold:.1});
+
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
